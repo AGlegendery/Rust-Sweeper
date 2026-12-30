@@ -2,9 +2,9 @@
 
 # Rust Sweeper
 
-**Blazing-fast, cross-platform desktop scanner & cleaner for Rust build artifacts and caches.**
+**Blazing-fast, ultra-lightweight (~7.2 MB), cross-platform desktop scanner & cleaner for Rust build artifacts and caches.**
 
-Reclaim tens of gigabytes of forgotten `target/debug`, fuzz corpora, and Cargo caches in seconds — with a crisp, zero-bloat native GUI.
+Reclaim tens of gigabytes of forgotten `target/debug`, fuzz corpora, and Cargo caches in seconds — packed into a single tiny **~7.2 MB** native binary with zero Electron bloat and zero external runtime dependencies.
 
 [![CI](https://img.shields.io/github/actions/workflow/status/AGlegendery/Rust-Sweeper/ci.yml?branch=main&label=CI&style=flat-square&logo=githubactions&logoColor=white)](https://github.com/AGlegendery/Rust-Sweeper/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/AGlegendery/Rust-Sweeper?style=flat-square&color=EA580C&logo=github)](https://github.com/AGlegendery/Rust-Sweeper/releases)
