@@ -106,12 +106,12 @@ pub struct RustSweeperApp {
 }
 
 impl RustSweeperApp {
-    pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
+    pub fn new(cc: &eframe::CreationContext<'_>, initial_path: Option<PathBuf>) -> Self {
         let theme = ThemeKind::Obsidian;
         apply_theme(&cc.egui_ctx, theme);
         let home_dir = dirs::home_dir();
-        let default_path = home_dir
-            .as_ref()
+        let default_path = initial_path
+            .or_else(|| home_dir.clone())
             .map(|p| p.display().to_string())
             .unwrap_or_else(|| system_root_path().display().to_string());
 
@@ -1487,7 +1487,10 @@ impl eframe::App for RustSweeperApp {
         self.poll_events();
 
         if self.is_scanning || self.is_cleaning {
-            ctx.request_repaint_after(Duration::from_millis(60));
+            ctx.request_repaint_after(Duration::from_millis(80));
+        } else {
+            // Gentle keepalive tick ensures the Wayland event loop stays responsive to compositor pings
+            ctx.request_repaint_after(Duration::from_millis(1000));
         }
 
         let p = self.palette();
