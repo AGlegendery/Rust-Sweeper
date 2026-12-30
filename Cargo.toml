@@ -1,0 +1,29 @@
+[package]
+name = "rust-sweeper"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/AGlegendery/Rust-Sweeper"
+keywords = ["rust", "cargo", "cleaner", "disk", "gui"]
+categories = ["command-line-utilities", "development-tools", "gui"]
+description = "Fast, sleek cross-platform Rust desktop scanner and cleaner for Rust build artifacts and caches"
+
+[dependencies]
+eframe = { version = "0.31", default-features = false, features = [
+    "default_fonts",
+    "glow",
+    "wayland",
+    "x11",
+] }
+egui = "0.31"
+rayon = "1.10"
+walkdir = "2.5"
+dirs = "6.0"
+chrono = "0.4"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
